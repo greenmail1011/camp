@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>親子幸福家庭營 ・ 兩天一夜山林營</title>
+<meta name="description" content="關掉螢幕，一起走進山林的兩天一夜。專為忙碌家庭設計的親子露營，溯溪、野炊、營火與星空，把家庭時光重新點亮。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#21392B;
+    --pine-soft:#2F5140;
+    --moss:#5C8463;
+    --canvas:#F8F2E4;
+    --canvas-deep:#EFE6D2;
+    --ember:#E87A3B;
+    --ember-deep:#C9591F;
+    --sky:#6FA1AD;
+    --ink:#2E2A20;
+    --ink-soft:#5C564a;
+    --line:#D9CDB2;
+    --shadow:rgba(33,57,43,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans TC",sans-serif;
+    color:var(--ink);
+    background:var(--canvas);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+  h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.25;letter-spacing:.01em}
+  .eyebrow{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:500;
+    letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;
+    color:var(--ember-deep);display:inline-flex;align-items:center;gap:.6em;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--ember);display:inline-block}
+  a{color:inherit}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.9rem clamp(1rem,4vw,2.4rem);
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+  }
+  header.solid{background:rgba(248,242,228,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding-block:.65rem}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:"Noto Serif TC";font-weight:900;font-size:1.12rem;color:var(--pine)}
+  .brand svg{width:30px;height:30px;flex:none}
+  nav{display:flex;align-items:center;gap:1.6rem}
+  nav a.link{font-weight:500;font-size:.95rem;color:var(--pine);text-decoration:none;position:relative;padding:.2rem 0}
+  nav a.link::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--ember);transition:width .25s ease}
+  nav a.link:hover::after,nav a.link:focus-visible::after{width:100%}
+  .btn{
+    font-family:"Noto Sans TC";font-weight:700;font-size:.95rem;
+    border:none;cursor:pointer;text-decoration:none;
+    padding:.7rem 1.4rem;border-radius:999px;display:inline-flex;align-items:center;gap:.5rem;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn-primary{background:var(--ember);color:#fff;box-shadow:0 8px 18px rgba(232,122,59,.32)}
+  .btn-primary:hover{background:var(--ember-deep);transform:translateY(-2px);box-shadow:0 12px 24px rgba(232,122,59,.4)}
+  .btn-ghost{background:transparent;color:var(--pine);border:1.5px solid var(--pine)}
+  .btn-ghost:hover{background:var(--pine);color:var(--canvas);transform:translateY(-2px)}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:.4rem}
+  .menu-toggle span{display:block;width:24px;height:2px;background:var(--pine);margin:5px 0;transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-top:5rem;overflow:hidden;
+    background:radial-gradient(120% 80% at 75% 0%, #FCF8EE 0%, var(--canvas) 55%, var(--canvas-deep) 100%);}
+  .contours{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+  .hero-inner{position:relative;z-index:2;padding-bottom:clamp(8rem,18vh,12rem)}
+  .hero h1{font-size:clamp(2.3rem,6vw,4.4rem);font-weight:900;color:var(--pine);max-width:13ch;margin:.9rem 0 1.3rem}
+  .hero h1 em{font-style:normal;color:var(--ember-deep);position:relative;white-space:nowrap}
+  .hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.28em;background:rgba(232,122,59,.22);z-index:-1;border-radius:4px}
+  .lede{font-size:clamp(1rem,2.2vw,1.18rem);max-width:46ch;color:var(--ink-soft);margin-bottom:2rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+  .tags{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.6rem}
+  .tag{
+    display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.7);
+    border:1px solid var(--line);border-radius:12px;padding:.6rem .9rem;font-size:.9rem;color:var(--pine);
+    box-shadow:0 2px 0 var(--canvas-deep);
+  }
+  .tag b{font-family:"Noto Serif TC";font-weight:700}
+  .tag .ic{width:20px;height:20px;color:var(--ember);flex:none}
+  /* landscape band */
+  .scenery{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(180px,28vh,300px);z-index:1;display:block}
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block{padding:clamp(4.5rem,9vw,7rem) 0;position:relative}
+  .sec-head{max-width:62ch;margin-bottom:2.8rem}
+  .sec-head h2{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:900;color:var(--pine);margin:.6rem 0 .7rem}
+  .sec-head p{color:var(--ink-soft);font-size:1.05rem}
+
+  /* ---------- WHY (features) ---------- */
+  .why{background:var(--pine);color:var(--canvas)}
+  .why .eyebrow{color:#F2B98C}.why .eyebrow::before{background:#F2B98C}
+  .why .sec-head h2{color:#fff}.why .sec-head p{color:rgba(248,242,228,.78)}
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .feat{
+    background:rgba(255,255,255,.05);border:1px solid rgba(248,242,228,.14);
+    border-radius:18px;padding:1.6rem 1.4rem;transition:transform .3s ease,background .3s ease;
+  }
+  .feat:hover{transform:translateY(-6px);background:rgba(255,255,255,.09)}
+  .feat .fic{width:46px;height:46px;border-radius:12px;background:rgba(232,122,59,.18);display:grid;place-items:center;color:#F2B98C;margin-bottom:1rem}
+  .feat .fic svg{width:26px;height:26px}
+  .feat h3{font-size:1.18rem;color:#fff;margin-bottom:.5rem;font-weight:700}
+  .feat p{font-size:.95rem;color:rgba(248,242,228,.76);line-height:1.7}
+
+  /* ---------- ITINERARY (signature trail) ---------- */
+  .itinerary{background:var(--canvas)}
+  .trail-zone{position:relative;padding-left:clamp(2.4rem,6vw,3.4rem)}
+  .trail{position:absolute;left:clamp(.6rem,1.6vw,1rem);top:.5rem;bottom:.5rem;width:0;
+    border-left:3px dashed var(--line)}
+  .trail-progress{position:absolute;left:clamp(.6rem,1.6vw,1rem);top:.5rem;width:3px;height:0;
+    background:linear-gradient(var(--ember),var(--ember-deep));border-radius:3px;transition:height .15s linear;transform:translateX(-1.5px)}
+  .day-head{display:flex;align-items:baseline;gap:.9rem;margin:0 0 1.4rem;position:relative}
+  .day-head:not(:first-child){margin-top:2.6rem}
+  .day-no{font-family:"Fraunces",serif;font-style:italic;font-size:2.4rem;font-weight:600;color:var(--ember);line-height:1}
+  .day-head h3{font-size:1.35rem;color:var(--pine);font-weight:700}
+  .stop{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:1.2rem 1.4rem;margin-bottom:1rem;box-shadow:0 4px 14px var(--shadow);
+    display:flex;gap:1.1rem;align-items:flex-start}
+  .stop-pin{position:absolute;left:calc(-1 * clamp(2.4rem,6vw,3.4rem) + clamp(.6rem,1.6vw,1rem) - 8px);
+    top:1.5rem;width:19px;height:19px;border-radius:50%;background:#fff;border:3px solid var(--moss);
+    transition:background .35s ease,border-color .35s ease,transform .35s ease;z-index:3}
+  .stop-pin.reached{background:var(--ember);border-color:var(--ember-deep);transform:scale(1.15)}
+  .stop .time{font-family:"Fraunces",serif;font-weight:600;color:var(--ember-deep);font-size:1.02rem;flex:none;min-width:3.6em;padding-top:.1rem}
+  .stop .si{width:30px;height:30px;color:var(--moss);flex:none}
+  .stop h4{font-family:"Noto Serif TC";font-size:1.12rem;color:var(--pine);font-weight:700;margin-bottom:.25rem}
+  .stop p{font-size:.94rem;color:var(--ink-soft);line-height:1.7}
+
+  /* ---------- ACTIVITIES strip ---------- */
+  .acts{background:var(--canvas-deep)}
+  .chip-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.4rem}
+  .chip{display:flex;align-items:center;gap:.6rem;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:.7rem 1.2rem;font-weight:500;color:var(--pine);box-shadow:0 3px 0 #E2D6BC;transition:transform .2s}
+  .chip:hover{transform:translateY(-3px)}
+  .chip svg{width:22px;height:22px;color:var(--ember)}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .voices{background:var(--canvas)}
+  .quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.8rem 1.6rem;box-shadow:0 6px 18px var(--shadow);position:relative}
+  .quote .mark{font-family:"Fraunces",serif;font-size:3.4rem;line-height:.6;color:var(--ember);opacity:.5;display:block;height:1.2rem}
+  .quote p{font-size:1.02rem;color:var(--ink);margin:.4rem 0 1.2rem}
+  .quote .who{font-size:.9rem;color:var(--ink-soft);display:flex;align-items:center;gap:.6rem}
+  .quote .who b{color:var(--pine);font-family:"Noto Serif TC"}
+  .quote .dot{width:8px;height:8px;border-radius:50%;background:var(--moss)}
+
+  /* ---------- PRICING ---------- */
+  .pricing{background:var(--pine);color:var(--canvas)}
+  .pricing .eyebrow{color:#F2B98C}.pricing .eyebrow::before{background:#F2B98C}
+  .pricing .sec-head h2{color:#fff}.pricing .sec-head p{color:rgba(248,242,228,.78)}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;align-items:stretch}
+  .plan{background:var(--canvas);color:var(--ink);border-radius:20px;padding:2rem 1.7rem;display:flex;flex-direction:column;position:relative}
+  .plan.featured{background:#fff;outline:3px solid var(--ember);transform:translateY(-8px)}
+  .plan .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--ember);color:#fff;font-size:.78rem;font-weight:700;padding:.3rem .9rem;border-radius:999px;letter-spacing:.05em}
+  .plan h3{font-size:1.2rem;color:var(--pine);font-weight:700;margin-bottom:.3rem}
+  .plan .sub{font-size:.88rem;color:var(--ink-soft);min-height:2.6em}
+  .plan .price{font-family:"Fraunces",serif;font-weight:600;font-size:2.5rem;color:var(--pine);margin:.6rem 0 .2rem;line-height:1}
+  .plan .price small{font-size:.95rem;color:var(--ink-soft);font-family:"Noto Sans TC";font-weight:500}
+  .plan .unit{font-size:.85rem;color:var(--ink-soft);margin-bottom:1.2rem}
+  .plan ul{list-style:none;margin:0 0 1.6rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+  .plan li{display:flex;gap:.55rem;font-size:.93rem;align-items:flex-start}
+  .plan li svg{width:18px;height:18px;color:var(--moss);flex:none;margin-top:.28rem}
+  .plan .btn{width:100%;justify-content:center}
+  .incl{margin-top:1.8rem;font-size:.92rem;color:rgba(248,242,228,.8);text-align:center}
+  .incl b{color:#fff}
+
+  /* ---------- FAQ ---------- */
+  .faq{background:var(--canvas)}
+  .acc{border-top:1px solid var(--line)}
+  .acc-item{border-bottom:1px solid var(--line)}
+  .acc-q{width:100%;background:none;border:none;cursor:pointer;text-align:left;
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    padding:1.3rem .2rem;font-family:"Noto Serif TC";font-weight:700;font-size:1.1rem;color:var(--pine)}
+  .acc-q .pm{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--moss);display:grid;place-items:center;position:relative;transition:.3s}
+  .acc-q .pm::before,.acc-q .pm::after{content:"";position:absolute;background:var(--moss);transition:.3s}
+  .acc-q .pm::before{width:11px;height:2px}.acc-q .pm::after{width:2px;height:11px}
+  .acc-item.open .pm{background:var(--ember);border-color:var(--ember)}
+  .acc-item.open .pm::before,.acc-item.open .pm::after{background:#fff}
+  .acc-item.open .pm::after{transform:scaleY(0)}
+  .acc-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .acc-a p{padding:0 .2rem 1.4rem;color:var(--ink-soft);font-size:1rem;max-width:64ch}
+
+  /* ---------- REGISTER ---------- */
+  .register{background:var(--canvas-deep);position:relative;overflow:hidden}
+  .reg-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  .reg-copy h2{font-size:clamp(1.9rem,4vw,2.8rem);color:var(--pine);font-weight:900;margin:.6rem 0 1rem;max-width:14ch}
+  .reg-copy p{color:var(--ink-soft);max-width:42ch;font-size:1.05rem}
+  .reg-copy .mini{margin-top:1.6rem;display:flex;flex-direction:column;gap:.7rem}
+  .reg-copy .mini div{display:flex;gap:.7rem;align-items:center;color:var(--pine);font-size:.96rem}
+  .reg-copy .mini svg{width:22px;height:22px;color:var(--ember);flex:none}
+  form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:2rem;box-shadow:0 16px 40px var(--shadow)}
+  .field{margin-bottom:1.1rem}
+  .field label{display:block;font-weight:500;font-size:.92rem;color:var(--pine);margin-bottom:.4rem}
+  .field input,.field select,.field textarea{
+    width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:12px;padding:.75rem .9rem;background:var(--canvas);transition:border-color .2s, box-shadow .2s}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px rgba(232,122,59,.18);background:#fff}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-note{font-size:.82rem;color:var(--ink-soft);margin-top:.4rem}
+  .form-ok{display:none;background:rgba(92,132,99,.12);border:1px solid var(--moss);color:var(--pine);border-radius:12px;padding:1rem;margin-bottom:1rem;font-size:.95rem}
+  .form-ok.show{display:block}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--pine);color:rgba(248,242,228,.78);padding:3.2rem 0 2rem}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;margin-bottom:2rem}
+  .foot-brand{display:flex;align-items:center;gap:.6rem;color:#fff;font-family:"Noto Serif TC";font-weight:900;font-size:1.15rem;margin-bottom:.6rem}
+  .foot-brand svg{width:30px;height:30px}
+  footer p{font-size:.92rem;max-width:34ch}
+  .foot-col h4{color:#fff;font-size:.95rem;margin-bottom:.8rem;font-family:"Noto Sans TC";letter-spacing:.04em}
+  .foot-col a{display:block;text-decoration:none;font-size:.92rem;padding:.2rem 0;color:rgba(248,242,228,.78);transition:color .2s}
+  .foot-col a:hover{color:var(--ember)}
+  .foot-bottom{border-top:1px solid rgba(248,242,228,.15);padding-top:1.4rem;font-size:.82rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:880px){
+    .feat-grid{grid-template-columns:repeat(2,1fr)}
+    .quote-grid{grid-template-columns:1fr}
+    .plan-grid{grid-template-columns:1fr}
+    .plan.featured{transform:none}
+    .reg-grid{grid-template-columns:1fr}
+    nav{position:fixed;inset:0 0 0 auto;width:min(78vw,320px);background:var(--canvas);
+      flex-direction:column;align-items:flex-start;justify-content:center;gap:1.6rem;padding:2rem;
+      transform:translateX(100%);transition:transform .35s ease;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
+    nav.open{transform:translateX(0)}
+    nav a.link{font-size:1.2rem}
+    .menu-toggle{display:block;z-index:60}
+    .menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .menu-toggle.open span:nth-child(2){opacity:0}
+    .menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  }
+  @media(max-width:520px){
+    .feat-grid{grid-template-columns:1fr}
+    .row2{grid-template-columns:1fr}
+    .stop{flex-direction:column;gap:.5rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none;transition:none}
+    .trail-progress{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="hdr">
+  <a href="#top" class="brand" aria-label="親子幸福家庭營 首頁">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3 4 27h24L16 3Z" fill="#5C8463"/><path d="M16 11 9 27h14L16 11Z" fill="#21392B"/><circle cx="25" cy="8" r="3.4" fill="#E87A3B"/></svg>
+    親子幸福家庭營
+  </a>
+  <button class="menu-toggle" id="menuBtn" aria-label="開啟選單" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav id="nav">
+    <a class="link" href="#why">為什麼來</a>
+    <a class="link" href="#itinerary">營隊行程</a>
+    <a class="link" href="#pricing">費用方案</a>
+    <a class="link" href="#faq">常見問題</a>
+    <a class="btn btn-primary" href="#register">立即報名</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <svg class="contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#5C8463" stroke-width="1.2">
+    <path d="M-50 250 C 250 120 520 360 760 240 1040 100 1300 320 1520 200" opacity=".10"/>
+    <path d="M-50 330 C 250 200 520 440 760 320 1040 180 1300 400 1520 280" opacity=".10"/>
+    <path d="M-50 420 C 250 290 520 530 760 410 1040 270 1300 490 1520 370" opacity=".10"/>
+    <ellipse cx="1080" cy="560" rx="360" ry="220" opacity=".08"/>
+    <ellipse cx="1080" cy="560" rx="250" ry="150" opacity=".08"/>
+    <ellipse cx="1080" cy="560" rx="150" ry="90" opacity=".08"/>
+  </svg>
+
+  <div class="wrap hero-inner">
+    <span class="eyebrow reveal">Family Camp · 2026 夏</span>
+    <h1 class="reveal">關掉螢幕，<br>一起走進山林的<em>兩天一夜</em></h1>
+    <p class="lede reveal">親子幸福家庭營是專為忙碌家庭設計的喘息時光。沒有作業、沒有通知聲，只有溪水、營火，和你最想好好陪伴的人。</p>
+    <div class="hero-cta reveal">
+      <a href="#register" class="btn btn-primary">立即報名
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#itinerary" class="btn btn-ghost">看看行程</a>
+    </div>
+    <div class="tags reveal">
+      <span class="tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span><b>2026/07/19–20</b>　週六、日</span></span>
+      <span class="tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>苗栗・南庄</b>　山林營地</span></span>
+      <span class="tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 5a3 3 0 0 1 0 6M16 20a6.5 6.5 0 0 0-2.5-5.1"/></svg><span><b>5–12 歲</b>　孩子＋爸媽</span></span>
+      <span class="tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg><span>限額 <b>20 個家庭</b></span></span>
+    </div>
+  </div>
+
+  <!-- landscape band -->
+  <svg class="scenery" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="1180" cy="78" r="46" fill="#F2B98C"/>
+    <circle cx="1180" cy="78" r="46" fill="#E87A3B" opacity=".35"/>
+    <path d="M0 168 C 220 100 360 150 560 120 760 92 920 160 1120 130 1300 104 1380 150 1440 138 V300 H0Z" fill="#7FA98B"/>
+    <path d="M0 210 C 260 160 470 210 700 180 980 144 1180 214 1440 188 V300 H0Z" fill="#5C8463"/>
+    <!-- pines -->
+    <g fill="#2F5140">
+      <path d="M210 230 l26 0 -13 -34 z"/><path d="M204 210 l38 0 -19 -42 z"/><rect x="219" y="226" width="8" height="18"/>
+      <path d="M1255 236 l30 0 -15 -40 z"/><path d="M1248 214 l44 0 -22 -50 z"/><rect x="1266" y="232" width="9" height="20"/>
+    </g>
+    <!-- tent -->
+    <g><path d="M620 244 l60 -64 60 64 z" fill="#E87A3B"/><path d="M680 180 l60 64 -28 0 -32 -50 z" fill="#C9591F"/><path d="M680 244 l-16 -28 16 -10 16 10 z" fill="#21392B"/></g>
+    <path d="M0 252 C 320 232 560 268 820 250 1080 232 1280 268 1440 252 V300 H0Z" fill="#21392B"/>
+  </svg>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="block why" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">為什麼是這場營隊</span>
+      <h2>一起做的事，<br>才會變成一起的回憶</h2>
+      <p>我們不安排你「看表演」，而是讓全家動手、流汗、一起把事情完成。離開營地時，你們之間會多出一些只屬於你們的故事。</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="14" rx="2"/><path d="M9 21h6M12 17v4M2 8l3-3M22 8l-3-3"/></svg></div>
+        <h3>放下螢幕</h3>
+        <p>手機收進營本部，兩天裡，全家人重新看見彼此的眼睛和笑容。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 21 3-9 4 2 5-11M3 21h18"/><circle cx="18" cy="3" r="0"/></svg></div>
+        <h3>一起冒險</h3>
+        <p>溯溪、搭帳、生火——這些事一個人做不到，一家人剛剛好。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14.5 20a5 5 0 0 1 6.5-4.8"/></svg></div>
+        <h3>交到朋友</h3>
+        <p>大人和大人聊天，孩子和孩子瘋玩，回家時多了好幾家朋友。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c-3 3-3 7 0 10 3-3 3-7 0-10ZM12 21v-4M5 21c0-4 3-6 7-6M19 21c0-4-3-6-7-6"/></svg></div>
+        <h3>回到自然</h3>
+        <p>白天認識植物與溪流，晚上躺在草地上，把整片星空數給彼此聽。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ITINERARY ============ -->
+<section class="block itinerary" id="itinerary">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">兩天一夜 · 行程地圖</span>
+      <h2>沿著這條步道，<br>走完你們的兩天</h2>
+      <p>每一站都是一段全家一起完成的小任務。隨著你往下捲動，步道會一站一站亮起來。</p>
+    </div>
+
+    <div class="trail-zone" id="trailZone">
+      <div class="trail" id="trail"></div>
+      <div class="trail-progress" id="trailProgress"></div>
+
+      <div class="day-head reveal"><span class="day-no">01</span><h3>第一天 ・ 抵達與探險</h3></div>
+
+      <div class="stop reveal"><span class="stop-pin"></span><span class="time">14:00</span>
+        <svg class="si" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 26l11-16 11 16zM16 10v16"/></svg>
+        <div><h4>報到・搭起我們的家</h4><p>領取營本部手繪地圖與名牌，全家動手搭好今晚要睡的帳篷。</p></div>
+      </div>
+      <div class="stop reveal"><span class="stop-pin"></span><span class="time">16:00</span>
+        <svg class="si" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18c4-4 8 0 12-2s8 2 12-2M4 24c4-4 8 0 12-2s8 2 12-2"/></svg>
+        <div><h4>溪畔探險</h4><p>跟著溪流往上走，認識會發光的石頭、躲起來的小魚和岸邊的青蛙。</p></div>
+      </div>
+      <div class="stop reveal"><span class="stop-pin"></span><span class="time">18:30</span>
+        <svg class="si" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 28c5 0 8-4 8-8 0-5-4-7-3-12-4 2-9 5-9 12 0 .8.1 1.6.4 2.3C9 21 8 19 8 17c-2 2-3 4-3 6 0 4 3 5 11 5Z"/></svg>
+        <div><h4>野炊晚餐</h4><p>自己生火、自己備料，全家分工煮一頓飯。今晚的飯，特別香。</p></div>
+      </div>
+      <div class="stop reveal"><span class="stop-pin"></span><span class="time">20:00</span>
+        <svg class="si" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 18a8 8 0 1 1-8-11 6 6 0 0 0 8 11Z"/><path d="M25 6l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>
+        <div><h4>營火與星空</h4><p>圍著營火唱歌、烤棉花糖，熄燈之後抬頭，就是滿天的星星。</p></div>
+      </div>
+
+      <div class="day-head reveal"><span class="day-no">02</span><h3>第二天 ・ 闖關與道別</h3></div>
+
+      <div class="stop reveal"><span class="stop-pin"></span><span class="time">07:00</span>
+        <svg class="si" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="18" r="6"/><path d="M16 6v3M16 27v3M6 18H3M29 18h-3M9 11l-2-2M25 11l-2-2"/></svg>
+        <div><h4>山林的早晨</h4><p>跟著鳥叫聲醒來，露水還停在草尖上，做個簡單的伸展，迎接新的一天。</p></div>
+      </div>
+      <div class="stop reveal"><span class="stop-pin"></span><span class="time">09:00</span>
+        <svg class="si" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l10 4 10-4v18l-10 4-10-4z M16 10v18"/></svg>
+        <div><h4>家庭闖關</h4><p>拿著一張手繪地圖，全家合力破解五個關卡，比的不是快，是有沒有一起。</p></div>
+      </div>
+      <div class="stop reveal"><span class="stop-pin"></span><span class="time">11:30</span>
+        <svg class="si" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4l3 6 6 1-4 5 1 7-6-3-6 3 1-7-4-5 6-1z"/></svg>
+        <div><h4>手作時光</h4><p>把這兩天撿到的小回憶——石頭、葉子、種子，做成一個帶得走的小禮物。</p></div>
+      </div>
+      <div class="stop reveal"><span class="stop-pin"></span><span class="time">13:00</span>
+        <svg class="si" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 26h20M9 26V14l7-6 7 6v12M13 26v-6h6v6"/></svg>
+        <div><h4>一起收帳・約下次見</h4><p>把營地恢復成來時的樣子，帶著故事和新朋友的聯絡方式回家。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACTIVITIES ============ -->
+<section class="block acts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">這兩天，你們會一起</span>
+      <h2>動手做的事，全部都在這裡</h2>
+    </div>
+    <div class="chip-row reveal">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 14c3-3 6 0 9-2s6 2 9-2"/></svg>溪流探索</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20c4 0 6-3 6-6 0-4-3-5-2-9-3 1.5-7 4-7 9 0 3 1 6 3 6Z"/></svg>野炊生火</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 18l16-16M4 12l8-8"/><path d="M5 20l-1-1M2 22l16-16 2 2-16 16z"/></svg>搭帳篷</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 14a7 7 0 1 1-8-10 5 5 0 0 0 8 10Z"/></svg>夜觀生態</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5 5.5.8-4 4 1 5.5L12 21l-5-2.7 1-5.5-4-4 5.5-.8z"/></svg>星空帳</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4-9 4 9M3 12h12M9 21l5-5 5 5M14 16h8"/></svg>自然手作</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="3"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>家庭團康</span>
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M14 7h6v6"/></svg>地圖闖關</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOICES ============ -->
+<section class="block voices">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">家長的話</span>
+      <h2>他們也曾擔心，<br>後來都笑著回家</h2>
+    </div>
+    <div class="quote-grid">
+      <div class="quote reveal">
+        <span class="mark">&ldquo;</span>
+        <p>回家路上，平常只顧著滑手機的兒子，一直跟我講營火晚會的事。這兩天好像把他還給我了。</p>
+        <div class="who"><span class="dot"></span><b>子睿媽媽</b>　2025 夏季場</div>
+      </div>
+      <div class="quote reveal">
+        <span class="mark">&ldquo;</span>
+        <p>本來擔心自己不會搭帳篷，結果是女兒拉著我一起完成的。角色換過來的那一刻，很奇妙。</p>
+        <div class="who"><span class="dot"></span><b>怡君爸爸</b>　2025 秋季場</div>
+      </div>
+      <div class="quote reveal">
+        <span class="mark">&ldquo;</span>
+        <p>在營隊認識了三個同樣住新竹的家庭，現在每個月還會約一起出去走走，孩子們也成了好朋友。</p>
+        <div class="who"><span class="dot"></span><b>宜蓁媽媽</b>　2025 夏季場</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="block pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">費用方案</span>
+      <h2>一次報名，全家的兩天都包好了</h2>
+      <p>費用以「一個家庭」為單位，兩大一小起跳。名額有限，建議把握早鳥優惠。</p>
+    </div>
+    <div class="plan-grid">
+      <div class="plan reveal">
+        <h3>早鳥家庭票</h3>
+        <p class="sub">6/30 前報名並完成繳費</p>
+        <div class="price">NT$5,800</div>
+        <div class="unit">／ 一家三口（兩大一小）</div>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10l4 4 8-9"/></svg>兩天活動全程</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10l4 4 8-9"/></svg>營地住宿與裝備</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10l4 4 8-9"/></svg>四餐＋宵夜點心</li>
+        </ul>
+        <a href="#register" class="btn btn-ghost">選這個方案</a>
+      </div>
+      <div class="plan featured reveal">
+        <span class="badge">最受歡迎</span>
+        <h3>一般家庭票</h3>
+        <p class="sub">7/1 起報名，名額有限</p>
+        <div class="price">NT$6,800</div>
+        <div class="unit">／ 一家三口（兩大一小）</div>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10l4 4 8-9"/></svg>兩天活動全程</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10l4 4 8-9"/></svg>營地住宿與裝備</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10l4 4 8-9"/></svg>四餐＋宵夜點心</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10l4 4 8-9"/></svg>專屬手作紀念品</li>
+        </ul>
+        <a href="#register" class="btn btn-primary">選這個方案</a>
+      </div>
+      <div class="plan reveal">
+        <h3>家庭加購</h3>
+        <p class="sub">同行的每位額外家人</p>
+        <div class="price">NT$1,500<small> 起</small></div>
+        <div class="unit">／ 每位額外孩子或大人</div>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10l4 4 8-9"/></svg>同享全部活動</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10l4 4 8-9"/></svg>餐食與保險</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 10l4 4 8-9"/></svg>祖父母同行歡迎</li>
+        </ul>
+        <a href="#register" class="btn btn-ghost">選這個方案</a>
+      </div>
+    </div>
+    <p class="incl reveal">費用已包含 <b>營地住宿、四餐、所有活動材料、公共保險與專業帶隊教練</b>。素食、過敏與特殊需求請於報名表註明。</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="block faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">報名前，先問清楚</span>
+      <h2>常見問題</h2>
+    </div>
+    <div class="acc reveal" id="acc">
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false">沒露營過也可以參加嗎？<span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a"><p>可以。所有裝備我們都準備好，教練也會全程陪著你，從搭帳到生火都有人帶。第一次露營的家庭，反而最常玩得最開心。</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false">孩子需要幾歲才能參加？<span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a"><p>活動設計以 5–12 歲孩子為主，更小或更大的孩子也歡迎，報名時告訴我們年齡，我們會幫忙安排合適的分組。</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false">如果下雨怎麼辦？<span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a"><p>我們備有室內空間與遮雨棚，小雨照常進行。只有在天氣有安全疑慮時才會延期，並全額退費或保留至下一場。</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false">需要自己帶帳篷和睡袋嗎？<span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a"><p>不用。帳篷、睡墊都由營隊提供，你只要帶換洗衣物、盥洗用品、個人藥品，和一顆願意放鬆的心。報名後會收到完整的打包清單。</p></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-q" aria-expanded="false">飲食可以客製嗎？<span class="pm" aria-hidden="true"></span></button>
+        <div class="acc-a"><p>可以。素食、食物過敏與其他特殊飲食需求，只要在報名表上註明，我們的廚房團隊都會幫忙準備。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="block register" id="register">
+  <div class="wrap reg-grid">
+    <div class="reg-copy reveal">
+      <span class="eyebrow">準備好了嗎</span>
+      <h2>把這個週末，留給家人</h2>
+      <p>填好下面的表單，我們會在 3 個工作天內與你聯繫，確認名額與繳費方式。名額有限，先報先得。</p>
+      <div class="mini">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>苗栗・南庄山林營地（報名後提供詳細地址與接駁資訊）</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>2026/07/19（六）14:00 – 07/20（日）14:00</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H7l-3 3z"/></svg>有任何問題？加 LINE 官方帳號 @familycamp 直接問</div>
+      </div>
+    </div>
+
+    <form id="regForm" novalidate>
+      <div class="form-ok" id="okMsg">已收到你的報名！我們會在 3 個工作天內透過電話或 Email 與你聯繫，期待山上見。🏕️</div>
+      <div class="field">
+        <label for="pname">家長姓名</label>
+        <input id="pname" name="pname" type="text" placeholder="王小明" required>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="phone">聯絡電話</label>
+          <input id="phone" name="phone" type="tel" placeholder="09xx-xxx-xxx" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@email.com" required>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="adults">大人人數</label>
+          <select id="adults" name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        </div>
+        <div class="field">
+          <label for="kids">孩子人數與年齡</label>
+          <input id="kids" name="kids" type="text" placeholder="例：1 位 7 歲、1 位 5 歲">
+        </div>
+      </div>
+      <div class="field">
+        <label for="plan">想選的方案</label>
+        <select id="plan" name="plan">
+          <option>早鳥家庭票（NT$5,800）</option>
+          <option>一般家庭票（NT$6,800）</option>
+          <option>家庭加購（每位 NT$1,500 起）</option>
+          <option>還在考慮，想先詢問</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="note">飲食或特殊需求（選填）</label>
+        <textarea id="note" name="note" rows="2" placeholder="素食、過敏、行動需求等"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">送出報名</button>
+      <p class="form-note">這是示範表單，送出不會真的寄出資料；實際上線時可串接你的表單服務或 Email。</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3 4 27h24L16 3Z" fill="#5C8463"/><path d="M16 11 9 27h14L16 11Z" fill="#F8F2E4"/><circle cx="25" cy="8" r="3.4" fill="#E87A3B"/></svg>
+          親子幸福家庭營
+        </div>
+        <p>專為忙碌家庭設計的山林喘息時光。我們相信，最好的禮物，是一起度過的時間。</p>
+      </div>
+      <div class="foot-col">
+        <h4>探索</h4>
+        <a href="#why">為什麼來</a>
+        <a href="#itinerary">營隊行程</a>
+        <a href="#pricing">費用方案</a>
+        <a href="#faq">常見問題</a>
+      </div>
+      <div class="foot-col">
+        <h4>聯絡我們</h4>
+        <a href="#">LINE：@familycamp</a>
+        <a href="#">Email：hello@familycamp.tw</a>
+        <a href="#">電話：03-xxx-xxxx</a>
+        <a href="#register">立即報名</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 親子幸福家庭營 籌備小組</span>
+      <span>用心陪伴 · 安全第一 · 友善自然</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* sticky header */
+  var hdr = document.getElementById('hdr');
+  function onScrollHdr(){ hdr.classList.toggle('solid', window.scrollY > 40); }
+  onScrollHdr();
+
+  /* mobile menu */
+  var btn = document.getElementById('menuBtn'), nav = document.getElementById('nav');
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ nav.classList.remove('open'); btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
+  });
+
+  /* reveal on scroll */
+  var revs = document.querySelectorAll('.reveal');
+  if(reduce){ revs.forEach(function(r){ r.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.15});
+    revs.forEach(function(r){ io.observe(r); });
+  }
+
+  /* trail progress + pins */
+  var zone = document.getElementById('trailZone');
+  var prog = document.getElementById('trailProgress');
+  var pins = Array.prototype.slice.call(document.querySelectorAll('.stop-pin'));
+  function onScrollTrail(){
+    if(!zone) return;
+    var rect = zone.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var start = vh * 0.7;
+    var p = (start - rect.top) / (rect.height * 0.9);
+    p = Math.max(0, Math.min(1, p));
+    prog.style.height = (p*100) + '%';
+    pins.forEach(function(pin){
+      var pr = pin.getBoundingClientRect();
+      pin.classList.toggle('reached', pr.top < start + 6);
+    });
+  }
+
+  function onScroll(){ onScrollHdr(); if(!reduce) onScrollTrail(); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  if(reduce){ prog.style.height='100%'; pins.forEach(function(p){p.classList.add('reached');}); }
+  else onScrollTrail();
+
+  /* FAQ accordion */
+  document.querySelectorAll('.acc-item').forEach(function(item){
+    var q = item.querySelector('.acc-q');
+    var a = item.querySelector('.acc-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open);
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+    });
+  });
+
+  /* form */
+  var form = document.getElementById('regForm'), ok = document.getElementById('okMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('pname');
+    var phone = document.getElementById('phone');
+    var email = document.getElementById('email');
+    if(!name.value.trim() || !phone.value.trim() || !email.value.trim()){
+      [name,phone,email].forEach(function(f){ if(!f.value.trim()){ f.style.borderColor='#C9591F'; } });
+      return;
+    }
+    ok.classList.add('show');
+    form.querySelector('button[type=submit]').textContent = '已送出，感謝你 ✓';
+    ok.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
